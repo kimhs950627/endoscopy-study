@@ -60,6 +60,7 @@ jobs:
         run: |
           mkdir -p /tmp/opencode downloads
           CHROME=/usr/local/bin/chrome-ci bash tools/build_pdf.sh egd
+          CHROME=/usr/local/bin/chrome-ci bash tools/build_pdf.sh cfs
 
       - name: HTML·book 커밋 (PDF 는 커밋하지 않는다)
         env:
@@ -81,8 +82,9 @@ jobs:
           TAG="pdf-$(date -u +%Y%m%d)"
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "워크북 PDF $TAG" --notes "합본 PDF 자동 생성"
-          gh release upload "$TAG" downloads/EGD-workbook.pdf -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$TAG" downloads/EGD-workbook.pdf downloads/CFS-edu-workbook.pdf -R "$GITHUB_REPOSITORY" --clobber
           echo "PDF: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/EGD-workbook.pdf"
+          echo "PDF: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/CFS-edu-workbook.pdf"
 
       - name: 2일 지난 PDF 릴리스 삭제
         env:

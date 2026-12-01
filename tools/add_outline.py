@@ -25,7 +25,8 @@ def norm(s: str) -> str:
 
 def headings(html_path: Path) -> list[tuple[int, str]]:
     src = html_path.read_text(encoding="utf-8")
-    body = src[src.find('<div class="book">') :]
+    idx = src.find('<div class="book">')
+    body = src[idx:] if idx >= 0 else src
     body = re.sub(r"<script.*?</script>", "", body, flags=re.S)
     out = []
     for m in re.finditer(r"<(h1|h2|h3)\b[^>]*>(.*?)</\1>", body, re.S):

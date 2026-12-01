@@ -61,8 +61,13 @@ case "$TARGET" in
 esac
 
 case "$TARGET" in
-  cfs)
-    echo "CFS 워크북은 아직 조립 전이라 PDF가 없다 (cfs/index.html 참고)." ;;
+  cfs|all)
+    echo "→ cfs/edu.html → downloads/CFS-edu-workbook.pdf"
+    render cfs/edu.html downloads/CFS-edu-workbook.pdf
+    echo "→ bookmarks"
+    python3 tools/add_outline.py downloads/CFS-edu-workbook.pdf cfs/edu.html /tmp/opencode/CFS-outline.pdf
+    mv /tmp/opencode/CFS-outline.pdf downloads/CFS-edu-workbook.pdf
+    ;;
 esac
 
 echo "done."
